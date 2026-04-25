@@ -1,0 +1,7 @@
+{
+  "comments": {},
+  "brackets": [],
+  "autoClosingPairs": [],
+  "surroundingPairs": [],
+  "wordPattern": "[a-zA-Z][\\w-]*"
+}

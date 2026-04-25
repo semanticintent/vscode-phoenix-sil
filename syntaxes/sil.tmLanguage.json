@@ -1,0 +1,74 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Semantic Intent Language",
+  "scopeName": "source.sil",
+  "fileTypes": ["sil"],
+  "patterns": [
+    { "include": "#header-construct" },
+    { "include": "#header-id" },
+    { "include": "#header-version" },
+    { "include": "#separator" },
+    { "include": "#field-key-inline" },
+    { "include": "#field-key-block" },
+    { "include": "#list-item" },
+    { "include": "#arrow" },
+    { "include": "#constants" }
+  ],
+  "repository": {
+    "header-construct": {
+      "match": "^(CONSTRUCT)\\s+(signal|workflow|screen|spec|episode|architecture|blueprint|build|certification)\\b",
+      "captures": {
+        "1": { "name": "keyword.control.sil" },
+        "2": { "name": "entity.name.type.sil" }
+      }
+    },
+    "header-id": {
+      "match": "^(ID)\\s+(.+)$",
+      "captures": {
+        "1": { "name": "keyword.other.sil" },
+        "2": { "name": "entity.name.function.sil" }
+      }
+    },
+    "header-version": {
+      "match": "^(VERSION)\\s+(\\d+)$",
+      "captures": {
+        "1": { "name": "keyword.other.sil" },
+        "2": { "name": "constant.numeric.sil" }
+      }
+    },
+    "separator": {
+      "match": "^[─]{3,}$",
+      "name": "comment.line.sil"
+    },
+    "field-key-inline": {
+      "comment": "field key with an inline value on the same line: type: workflow",
+      "match": "^([a-z][\\w-]*)(:)(\\s+.+)?$",
+      "captures": {
+        "1": { "name": "entity.other.attribute-name.sil" },
+        "2": { "name": "punctuation.separator.key-value.sil" }
+      }
+    },
+    "field-key-block": {
+      "comment": "field key alone on a line, body follows indented below: intent:\\n  ...",
+      "match": "^([a-z][\\w-]*)(:\\s*)$",
+      "captures": {
+        "1": { "name": "entity.other.attribute-name.sil" },
+        "2": { "name": "punctuation.separator.key-value.sil" }
+      }
+    },
+    "list-item": {
+      "match": "^(\\s+)(-)(\\s)",
+      "captures": {
+        "2": { "name": "punctuation.definition.list.begin.sil" }
+      }
+    },
+    "arrow": {
+      "match": "→",
+      "name": "keyword.operator.arrow.sil"
+    },
+    "constants": {
+      "match": "\\b(high|medium|low|certified|open|resolved|on-hold|approved|returned|pending|conditional)\\b",
+      "name": "constant.language.sil"
+    }
+  }
+}

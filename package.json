@@ -1,0 +1,40 @@
+{
+  "name": "phoenix-sil",
+  "displayName": "EMBER — Semantic Intent Language (.sil)",
+  "description": "Syntax highlighting for .sil files (EMBER Semantic Intent Language, Project Phoenix)",
+  "version": "0.1.0",
+  "publisher": "semanticintent",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Programming Languages"],
+  "keywords": ["ember", "sil", "semantic-intent", "phoenix", "legacy-modernization"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/semanticintent/vscode-phoenix-sil.git"
+  },
+  "license": "MIT",
+  "contributes": {
+    "languages": [
+      {
+        "id": "sil",
+        "aliases": ["Semantic Intent Language", "SIL", "EMBER"],
+        "extensions": [".sil"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "sil",
+        "scopeName": "source.sil",
+        "path": "./syntaxes/sil.tmLanguage.json"
+      }
+    ]
+  },
+  "scripts": {
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.0.0"
+  }
+}
