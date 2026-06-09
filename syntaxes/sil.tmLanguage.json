@@ -16,7 +16,7 @@
   ],
   "repository": {
     "header-construct": {
-      "match": "^(CONSTRUCT)\\s+(signal|workflow|screen|spec|episode|architecture|blueprint|build|certification)\\b",
+      "match": "^(CONSTRUCT)\\s+(signal|workflow|screen|spec|episode|architecture|blueprint|build|certification|schema|routine|job|dependency|decision)\\b",
       "captures": {
         "1": { "name": "keyword.control.sil" },
         "2": { "name": "entity.name.type.sil" }
@@ -67,7 +67,7 @@
       "name": "keyword.operator.arrow.sil"
     },
     "constants": {
-      "match": "\\b(high|medium|low|certified|open|resolved|on-hold|approved|returned|pending|conditional)\\b",
+      "match": "\\b(high|medium|low|certified|open|active|resolved|on-hold|approved|returned|pending|conditional|transform|preserve|retire|with-notes)\\b",
       "name": "constant.language.sil"
     }
   }

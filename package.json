@@ -2,7 +2,7 @@
   "name": "phoenix-sil",
   "displayName": "EMBER — Semantic Intent Language (.sil)",
   "description": "Syntax highlighting for .sil files (EMBER Semantic Intent Language, Project Phoenix)",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "publisher": "semanticintent",
   "engines": {
     "vscode": "^1.85.0"
@@ -28,6 +28,12 @@
         "language": "sil",
         "scopeName": "source.sil",
         "path": "./syntaxes/sil.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "sil",
+        "path": "./snippets/sil.json"
       }
     ]
   },
